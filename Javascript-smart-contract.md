@@ -43,7 +43,7 @@ The contract is provided with a context (i.e. `this`) with the following propert
 Bellow is an example:
 ```js
 const msg = this.getEnv().msg;
-switch(msg.name) {
+switch (msg.name) {
   case '__on_deployed':
     this.setState('owner', msg.sender);
     break;
@@ -58,6 +58,45 @@ switch(msg.name) {
     }
     this.setState('value', msg.params[0]);
     break;
+  default:
+    // call unsupported function -> inform caller our function list
+    return {
+      'getValue': { decorators: ['view'] },
+      'setValue': { decorators: ['transaction'] }
+    }
+}
+```
+
+Or use object:
+```js
+const msg = this.getEnv().msg;
+const contract = {
+    '__on_deployed': function () {
+        this.setState('owner', msg.sender);
+    },
+    'getValue': function () {
+        return this.getState('value');
+    },
+    'setValue': function (value) {
+        if (this.getState('owner') !== msg.sender) {
+            throw new Error('Only contract owner can set value');
+        }
+        if (!msg.params || !msg.params.length) {
+            throw new Error('Invalid value');
+        }
+        this.setState('value', value);
+    }
+}
+
+// call requested function
+if (contract[msg.name]) {
+    return contract[msg.name].apply(this, msg.params);
+} else {
+    // call unsupported function -> inform caller our function list
+    return {
+        'getValue': { decorators: ['view'] },
+        'setValue': { decorators: ['transaction'] }
+    }
 }
 ```
 
