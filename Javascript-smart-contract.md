@@ -118,8 +118,8 @@ The above contract could be rewritten with decorator auto-binding as following:
    return this.#value;
  }
  @transaction setValue(value) {
-   require(this.owner === msg.sender, 'Only contract owner can set value');
-   require(value, 'Invalid value');
+   expect(this.owner === msg.sender, 'Only contract owner can set value');
+   expect(value, 'Invalid value');
    this.#value = value;
  }
 }
@@ -128,6 +128,8 @@ The above contract could be rewritten with decorator auto-binding as following:
 > **Note 1** auto-binding mode does not automatically save instance variables to contract storage. You have to either mark the variables with `@state` decorator, or calling `setState` explicitly.
 
 > **Note 2** "fallback" function is not supported. Use `@onReceived` decorator instead.
+
+> **Note 3** Use `expect` instead of `require` for assertion, because in NodeJS `require` is used for other purpose.
 
 ## Writing smart contract in other languages
 
