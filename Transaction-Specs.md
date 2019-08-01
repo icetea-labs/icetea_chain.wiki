@@ -11,8 +11,8 @@
 ```
 
 1. When deploying a contract, `to` must either be omitted or set to `undefined`. On other cases, it must be a valid user account address or smart contract address.
-2. `value` and `gasLimit` must be a string parsable to valid unsigned integer (how big?). Floating numbers are not supported.
-3. `value` and `gasLimit` unit are **nano token**. That is, 10<sup>-9</sup> of a token
+2. `value` and `gasLimit` must be a string parsable to valid unsigned integer. Floating numbers are not supported.
+3. `value` and `gasLimit` unit are **micro token**. That is, 10<sup>-6</sup> of a token
 
 The `data` field's value depends on the type of transaction.
 
