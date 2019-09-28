@@ -1,12 +1,11 @@
 # Icetea CLI - Introduction
 
 ## Prerequisite
-* Node.js version 12
-* `webpack`, `webpack-cli`, `webpack-dev-server` installed globally (for ui feature only)
+* Node.js version 12.9.1 or later
 
 ## Install
 ```bash
-$ npm i -g https://github.com/TradaTech/icetea
+$ npm i -g TradaTech/icetea
 ```
 
 ## Introduction
