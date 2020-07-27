@@ -129,7 +129,7 @@ Query còn hỗ trợ rất nhiều tham số khác, ví dụ:
 ```js
 const myPraises = praises.query({
   filter: p => [p.from, p.to].includes(msg.sender),
-  begin: 10, // lấy từ item số 10, tiện cho phân trang
+  begin: 10, // lấy từ item index là 10 (tính từ 0), tiện cho phân trang
   end: 20,
   orderBy: ['point', 'from'],
   orderByOrders: ['asc', 'desc'] // phải dùng chữ thường
