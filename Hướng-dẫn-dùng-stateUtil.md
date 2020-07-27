@@ -69,6 +69,7 @@ const users = path(
 )
 const praises = path( // praises là lời khen tặng
   'praises', // tên table
+)
 ```
 
 Điểm cần chú ý là table `users` của ta thì key là address của user, còn table `praises` ta sẽ dùng primary key là ID tự sinh. Mỗi lần insert 1 dòng nó tăng lên 1.
