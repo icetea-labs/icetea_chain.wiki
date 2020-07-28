@@ -44,13 +44,16 @@ settings.get(
 Ta set giá trị của `setting1` như sau:
 
 ```js
-settings.set('setting', true)
+settings.set('setting1', true)
 ```
 
 Bạn cũng có thể get và set giá trị của toàn bộ settings như sau:
 
 ```js
-console.log(settings.value()) // get toàn bộ object, nếu ko có thì là undefined
+// get toàn bộ object, nếu ko có thì là undefined
+console.log(settings.value())
+
+// set giá trị cho toàn bộ object (đè lên object cũ)
 settings.value({
   setting1: true,
   setting2: 1,
@@ -62,7 +65,20 @@ Chỉ nên dùng value() nếu state là 1 item. Còn đối với state là 1 l
 
 ### 3. Trường hợp state là 1 list (tương tự 1 table trong DB)
 
-Cách khai báo cũng tương tự. Ví dụ:
+Cách khai báo cũng tương tự. Ví dụ ta muốn lưu 2 list như sau:
+
+```js
+users: {
+  address1: { point : 100n},
+  address2: { point: 0n }
+}
+
+praises: {
+  0: { from: 'x', to: 'y', at: timestamp, point: 100n, message: 'Thanks'},
+  1: { from: 'y', to: 'z', at: timestamp, point: 1000n, message: 'Great job!'},
+}
+```
+
 ```js
 const users = path(
   'users', // tên table
@@ -100,7 +116,8 @@ const id = praises.add({
   from: 'x',
   to: 'y',
   point: 100n,
-  message: 'Great job'
+  message: 'Great job',
+  at: block.timestamp,
 })
 ```
 
@@ -132,8 +149,8 @@ const myPraises = praises.query({
   filter: p => [p.from, p.to].includes(msg.sender),
   begin: 10, // lấy từ item index là 10 (tính từ 0), tiện cho phân trang
   end: 20,
-  orderBy: ['point', 'from'],
-  orderByOrders: ['asc', 'desc'] // phải dùng chữ thường
+  orderBy: ['at', 'point'],
+  orderByOrders: ['desc', 'asc'] // phải dùng chữ thường
 })
 ```
 
