@@ -158,3 +158,5 @@ const myPraises = praises.query({
 ```
 
 Thêm option `count: true` nếu muốn đếm xem có bao nhiêu item (để phân trang chẳng hạn). Và còn rất nhiều option khác chưa liệt kê ở đay (hỏi @thith).
+
+Một số cách query data có thể xem ở đây: https://github.com/TradaTech/icetea/blob/master/test/js/state.test.js#L34
