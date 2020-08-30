@@ -4,12 +4,13 @@ Các contract mới nên dùng `stateUtil`. Version tới của sunseed compiler
 
 ```js
 const { stateUtil } = require(';')
-const { path } = stateUtil(this)
+const { define, defineList, defineAutoList } = stateUtil(this)
 ```
 
-Biến `path` lúc này dùng để khai báo state.
-
-**TIPS** bạn có thể đặt lại tên biến `path` là `defineState` sẽ thấy dễ hiểu hơn. Ý nghĩa của nó là định nghĩa 1 state. State có 2 loại: loại 1 item (number, boolean, string, hoặc object) và loại 1 danh sách (tương tự table trong database).
+Lúc này ta sẽ có 3 hàm để định nghĩa state nhưng để dùng cho các trường hợp khác nhau:
+1. `define`: để định nghĩa biến là 1 item (number, boolean, string, hoăc object)
+2. `defineList`: để định nghĩa 1 danh sách (tương tự như 1 table trong cơ sở dữ liệu quan hệ)
+3. `defineAutoList`: tương tự như `defineList`, nhưng có ID (primary key) tự sinh (là số từ 0 và mỗi dòng tăng thêm 1)
 
 ### 2. Trường hợp state là 1 item
 
@@ -25,7 +26,7 @@ settings: {
 Ta khai báo như sau.
 
 ```js
-const settings = path(
+const settings = define(
   'settings', // tên object, đặt tên gì cũng được, giống đặt file trên ổ đĩa ấy
 )
 ```
@@ -61,7 +62,7 @@ settings.value({
 })
 ```
 
-Chỉ nên dùng value() nếu state là 1 item. Còn đối với state là 1 list, không được dùng vì dữ liệu quá nhiều sẽ làm chậm hệ thống.
+Như vậy, hàm `value()` vừa có thể dùng để set và get giá trị. Chú ý là đối với loại `list` sẽ nói sau đây thì không thể dùng `value` vì danh sách có thể rất dài.
 
 ### 3. Trường hợp state là 1 list (tương tự 1 table trong DB)
 
@@ -79,16 +80,16 @@ praises: {
 }
 ```
 
+`users` là list có ID là address, còn `praises` sẽ là list có ID tự sinh.
+
 ```js
-const users = path(
+const users = defineList(
   'users', // tên table
 )
-const praises = path( // praises là lời khen tặng
+const praises = defineAutoList( // praises là lời khen tặng
   'praises', // tên table
 )
 ```
-
-Điểm cần chú ý là table `users` của ta thì key là address của user, còn table `praises` ta sẽ dùng primary key là ID tự sinh. Mỗi lần insert 1 dòng nó tăng lên 1.
 
 Cách set 1 user mới:
 ```js
@@ -121,7 +122,9 @@ const id = praises.add({
 })
 ```
 
-Chú ý rằng lệnh add tự tạo ra 1 id mới và trả về. Bạn có thể dùng id này để get, set, delete, hoặc delete sau đó.
+**Chú ý**: nếu là list thường thì object cần có 1 field là `id` nếu không sẽ bị báo lỗi. Còn đối với list có ID tự động thì object truyền vào không được có field ID (nếu có thì nó sẽ được dùng và không được tự sinh).
+
+**Chú ý**: add và set khác nhau. Add thì sẽ thêm 1 item vào, nếu có item với ID đó rồi thì sẽ báo lỗi. Set thì chưa có sẽ add, còn có rồi sẽ ghi đè lên (replace).
 
 Ví dụ:
 ```js
